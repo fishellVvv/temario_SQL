@@ -1,0 +1,72 @@
+-- 1) Directores adicionales
+INSERT INTO directores (nombre, pais, fecha_nacimiento)
+VALUES
+    ('Quentin Tarantino',    'Estados Unidos', '1963-03-27'),
+    ('Martin Scorsese',      'Estados Unidos', '1942-11-17'),
+    ('James Cameron',        'Canadá',         '1954-08-16'),
+    ('Ridley Scott',         'Reino Unido',    '1937-11-30'),
+    ('Guillermo del Toro',   'México',         '1964-10-09'),
+    ('Wes Anderson',         'Estados Unidos', '1969-05-01'),
+    ('Francis Ford Coppola', 'Estados Unidos', '1939-04-07'),
+    ('Denis Villeneuve',     'Canadá',         '1967-10-03');
+
+-- 2) 20 películas nuevas (fíjate en las subconsultas para id_director)
+INSERT INTO peliculas (titulo, anio_estreno, duracion_minutos, id_director)
+VALUES
+    -- Quentin Tarantino
+    ('Pulp Fiction',           1994, 154,
+        (SELECT id_director FROM directores WHERE nombre = 'Quentin Tarantino')),
+    ('Kill Bill: Volumen 1',   2003, 111,
+        (SELECT id_director FROM directores WHERE nombre = 'Quentin Tarantino')),
+    ('Django desencadenado',   2012, 165,
+        (SELECT id_director FROM directores WHERE nombre = 'Quentin Tarantino')),
+
+    -- Martin Scorsese
+    ('Taxi Driver',            1976, 114,
+        (SELECT id_director FROM directores WHERE nombre = 'Martin Scorsese')),
+    ('El lobo de Wall Street', 2013, 180,
+        (SELECT id_director FROM directores WHERE nombre = 'Martin Scorsese')),
+
+    -- James Cameron
+    ('Titanic',                1997, 195,
+        (SELECT id_director FROM directores WHERE nombre = 'James Cameron')),
+    ('Avatar',                 2009, 162,
+        (SELECT id_director FROM directores WHERE nombre = 'James Cameron')),
+
+    -- Ridley Scott
+    ('Alien, el octavo pasajero', 1979, 117,
+        (SELECT id_director FROM directores WHERE nombre = 'Ridley Scott')),
+    ('Gladiator',              2000, 155,
+        (SELECT id_director FROM directores WHERE nombre = 'Ridley Scott')),
+
+    -- Guillermo del Toro
+    ('El laberinto del fauno', 2006, 118,
+        (SELECT id_director FROM directores WHERE nombre = 'Guillermo del Toro')),
+    ('La forma del agua',      2017, 123,
+        (SELECT id_director FROM directores WHERE nombre = 'Guillermo del Toro')),
+
+    -- Wes Anderson
+    ('El gran hotel Budapest', 2014, 99,
+        (SELECT id_director FROM directores WHERE nombre = 'Wes Anderson')),
+    ('Moonrise Kingdom',       2012, 94,
+        (SELECT id_director FROM directores WHERE nombre = 'Wes Anderson')),
+
+    -- Francis Ford Coppola
+    ('El padrino',             1972, 175,
+        (SELECT id_director FROM directores WHERE nombre = 'Francis Ford Coppola')),
+    ('Apocalypse Now',         1979, 147,
+        (SELECT id_director FROM directores WHERE nombre = 'Francis Ford Coppola')),
+
+    -- Denis Villeneuve
+    ('La llegada',             2016, 116,
+        (SELECT id_director FROM directores WHERE nombre = 'Denis Villeneuve')),
+    ('Blade Runner 2049',      2017, 164,
+        (SELECT id_director FROM directores WHERE nombre = 'Denis Villeneuve')),
+
+    -- Más películas de Christopher Nolan (ya existente)
+    ('The Dark Knight',        2008, 152,
+        (SELECT id_director FROM directores WHERE nombre = 'Christopher Nolan')),
+    ('Memento',                2000, 113,
+        (SELECT id_director FROM directores WHERE nombre = 'Christopher Nolan')),
+    ('Tenet',                  2020, 150,
+        (SELECT id_director FROM directores WHERE nombre = 'Christopher Nolan'));

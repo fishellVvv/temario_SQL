@@ -1,0 +1,1 @@
+SELECT * FROM vw_entradas_por_sesion
